@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tulia Google Ads — Trade & Awareness Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Clash+Display:wght@400;500;600;700&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e8eee9;
+    --ink: #132019;
+    --muted: #5d716a;
+    --border: #ccd7cf;
+    --card: #ffffff;
+
+    --search: #0e6b54;
+    --brand: #92400e;
+    --display: #9a3412;
+    --remarket: #6d28d9;
+    --youtube: #9f1239;
+    --optimize: #075985;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    padding: 56px 48px 40px;
+    border-bottom: 2px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .header-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+  }
+  .header-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -1px;
+  }
+  .header h1 em {
+    font-style: normal;
+    color: var(--search);
+  }
+  .header-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 12px;
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+  .header-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: right;
+  }
+  .stat-item { font-family: 'Space Mono', monospace; }
+  .stat-num { font-size: 22px; font-weight: 700; line-height: 1; }
+  .stat-label { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ─── LEGEND ─── */
+  .legend-bar {
+    padding: 16px 48px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .legend-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 8px;
+  }
+  .legend-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .lp-search { color: var(--search); } .lp-search .legend-dot { background: var(--search); }
+  .lp-brand { color: var(--brand); } .lp-brand .legend-dot { background: var(--brand); }
+  .lp-display { color: var(--display); } .lp-display .legend-dot { background: var(--display); }
+  .lp-remarket { color: var(--remarket); } .lp-remarket .legend-dot { background: var(--remarket); }
+  .lp-youtube { color: var(--youtube); } .lp-youtube .legend-dot { background: var(--youtube); }
+
+  /* ─── MAIN LAYOUT ─── */
+  .main { display: grid; grid-template-columns: 210px 1fr; min-height: calc(100vh - 200px); }
+
+  /* ─── TIMELINE RAIL ─── */
+  .timeline-rail {
+    border-right: 2px solid var(--ink);
+    padding: 32px 0;
+    position: sticky;
+    top: 0;
+    height: fit-content;
+  }
+  .phase-nav { display: flex; flex-direction: column; }
+  .phase-btn {
+    padding: 18px 24px;
+    text-align: left;
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .phase-btn::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: transparent;
+    transition: background 0.2s;
+  }
+  .phase-btn.active::before { background: var(--search); }
+  .phase-btn:hover { background: rgba(14,107,84,0.05); }
+  .phase-btn.active { background: rgba(14,107,84,0.07); }
+  .phase-tag { font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+  .phase-name { font-size: 12px; color: var(--muted); }
+  .phase-count { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+  /* ─── CONTENT AREA ─── */
+  .content-area { padding: 32px 40px; }
+  .phase-panel { display: none; }
+  .phase-panel.active { display: block; animation: slideIn 0.25s ease; }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+
+  .phase-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    gap: 24px;
+  }
+  .phase-title { font-family: 'Clash Display', sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; }
+  .phase-desc { font-size: 13px; color: var(--muted); max-width: 520px; line-height: 1.5; }
+  .phase-budget-total { text-align: right; white-space: nowrap; }
+  .budget-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .budget-value { font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700; }
+
+  /* ─── CAMPAIGN CARDS ─── */
+  .campaigns-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .campaign-card {
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    background: var(--card);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .campaign-card:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 4px 4px 0 var(--ink); }
+  .campaign-card.expanded { border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  .card-accent { height: 4px; }
+  .card-header { padding: 18px 20px 14px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .card-left { flex: 1; }
+  .card-type-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+    display: inline-block;
+    font-weight: 700;
+  }
+  .card-name { font-family: 'Clash Display', sans-serif; font-size: 17px; font-weight: 600; line-height: 1.2; }
+  .card-budget-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--bg);
+    padding: 6px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    border: 1px solid var(--border);
+  }
+  .card-why { padding: 0 20px 14px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .card-details { display: none; border-top: 1px solid var(--border); background: var(--bg); }
+  .campaign-card.expanded .card-details { display: block; }
+  .detail-row { display: grid; grid-template-columns: 110px 1fr; gap: 8px; padding: 12px 20px; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-key { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+  .detail-val { font-size: 13px; line-height: 1.5; }
+  .keyword-chip { display: inline-block; background: var(--card); border: 1px solid var(--border); border-radius: 2px; padding: 2px 8px; font-size: 11px; margin: 2px 3px 2px 0; font-family: 'Space Mono', monospace; }
+  .expand-hint { font-size: 11px; color: var(--muted); padding: 0 20px 14px; display: flex; align-items: center; gap: 4px; }
+  .expand-arrow { display: inline-block; transition: transform 0.2s; font-size: 10px; }
+  .campaign-card.expanded .expand-arrow { transform: rotate(180deg); }
+
+  /* ─── STRATEGY CALLOUT ─── */
+  .strategy-callout { border: 1.5px solid var(--ink); border-radius: 4px; padding: 20px 24px; background: var(--ink); color: #eaf3ee; margin-top: 8px; }
+  .callout-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: rgba(234,243,238,0.5); margin-bottom: 8px; }
+  .callout-text { font-size: 14px; line-height: 1.6; color: rgba(234,243,238,0.88); }
+
+  /* ─── PRE-LAUNCH CARD ─── */
+  .prelaunch {
+    border: 1.5px solid var(--display);
+    border-left: 5px solid var(--display);
+    border-radius: 4px;
+    background: #f8e9e0;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+  }
+  .prelaunch-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--display); margin-bottom: 14px; font-weight: 700; }
+  .prelaunch-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; padding: 6px 0; line-height: 1.5; }
+  .prelaunch-item::before { content: '→'; color: var(--display); flex-shrink: 0; font-weight: 700; }
+
+  /* ─── COLORS BY TYPE ─── */
+  .type-search { background: #d9ece5; color: var(--search); }
+  .type-search-accent { background: var(--search); }
+  .type-brand { background: #f6e8d3; color: var(--brand); }
+  .type-brand-accent { background: var(--brand); }
+  .type-display { background: #f7e0d4; color: var(--display); }
+  .type-display-accent { background: var(--display); }
+  .type-remarket { background: #e9e0fb; color: var(--remarket); }
+  .type-remarket-accent { background: var(--remarket); }
+  .type-youtube { background: #f9dce3; color: var(--youtube); }
+  .type-youtube-accent { background: var(--youtube); }
+  .type-optimize { background: #d9eaf5; color: var(--optimize); }
+  .type-optimize-accent { background: var(--optimize); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 820px) {
+    .header { padding: 36px 22px 28px; }
+    .header-grid { grid-template-columns: 1fr; }
+    .header-stats { flex-direction: row; flex-wrap: wrap; text-align: left; gap: 18px; margin-top: 16px; }
+    .legend-bar { padding: 14px 22px; }
+    .main { grid-template-columns: 1fr; }
+    .timeline-rail { border-right: none; border-bottom: 2px solid var(--ink); position: static; padding: 8px 0; }
+    .phase-nav { flex-direction: row; overflow-x: auto; }
+    .phase-btn { border-bottom: none; border-right: 1px solid var(--border); white-space: nowrap; min-width: 140px; }
+    .phase-btn::before { width: 100%; height: 3px; top: auto; bottom: 0; }
+    .content-area { padding: 24px 22px; }
+    .phase-header { flex-direction: column; gap: 14px; }
+    .phase-budget-total { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-grid">
+    <div>
+      <div class="header-tag">Baptist Healthcare · Tulia Brand · Tamil Nadu · 2026</div>
+      <h1>Tulia Google Ads<br><em>— Trade &amp; Awareness Plan</em></h1>
+      <div class="header-sub">A B2B-first Google Ads playbook for the Tulia brand. Built to reach the people who actually buy — distributors, salons and parlours across Tamil Nadu — through high-intent Search, with Display layered on for brand awareness. Consumer sales stay where they belong: in stores.</div>
+    </div>
+    <div class="header-stats">
+      <div class="stat-item"><div class="stat-num">₹5,000</div><div class="stat-label">Practice Pool</div></div>
+      <div class="stat-item"><div class="stat-num">Tamil Nadu</div><div class="stat-label">Geography Only</div></div>
+      <div class="stat-item"><div class="stat-num">Search + Display</div><div class="stat-label">Channels</div></div>
+      <div class="stat-item"><div class="stat-num">Calls + Forms</div><div class="stat-label">Conversions</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend-bar">
+  <span class="legend-label">Campaign Types</span>
+  <span class="legend-pill lp-search"><span class="legend-dot"></span>Search (Trade)</span>
+  <span class="legend-pill lp-brand"><span class="legend-dot"></span>Brand Capture</span>
+  <span class="legend-pill lp-display"><span class="legend-dot"></span>Display (Awareness)</span>
+  <span class="legend-pill lp-remarket"><span class="legend-dot"></span>Remarketing</span>
+  <span class="legend-pill lp-youtube"><span class="legend-dot"></span>YouTube (Later)</span>
+</div>
+
+<div class="main">
+
+  <!-- TIMELINE RAIL -->
+  <div class="timeline-rail">
+    <div class="phase-nav">
+      <button class="phase-btn active" onclick="showPhase('w1', this)">
+        <div class="phase-tag">WEEK 1</div>
+        <div class="phase-name">Launch: Brand + Distributor</div>
+        <div class="phase-count">2 campaigns</div>
+      </button>
+      <button class="phase-btn" onclick="showPhase('w2', this)">
+        <div class="phase-tag">WEEK 2–3</div>
+        <div class="phase-name">Add Salon &amp; Parlour</div>
+        <div class="phase-count">+1 campaign</div>
+      </button>
+      <button class="phase-btn" onclick="showPhase('m2', this)">
+        <div class="phase-tag">MONTH 2</div>
+        <div class="phase-name">Display Awareness</div>
+        <div class="phase-count">+2 campaigns</div>
+      </button>
+      <button class="phase-btn" onclick="showPhase('m3', this)">
+        <div class="phase-tag">MONTH 3</div>
+        <div class="phase-name">Optimize &amp; Refine</div>
+        <div class="phase-count">tune only</div>
+      </button>
+      <button class="phase-btn" onclick="showPhase('m4', this)">
+        <div class="phase-tag">MONTH 4+</div>
+        <div class="phase-name">Scale &amp; Handover</div>
+        <div class="phase-count">+ YouTube</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content-area">
+
+    <!-- WEEK 1 -->
+    <div class="phase-panel active" id="w1">
+      <div class="phase-header">
+        <div>
+          <div class="phase-title">Week 1 — Launch</div>
+          <div class="phase-desc">Start with the two campaigns that matter most: a tiny Brand Capture to protect your name cheaply, and the Distributor campaign — your real revenue channel. Search only, Manual CPC, Tamil Nadu only.</div>
+        </div>
+        <div class="phase-budget-total">
+          <div class="budget-label">Daily Budget</div>
+          <div class="budget-value">₹150/day</div>
+        </div>
+      </div>
+
+      <div class="prelaunch">
+        <div class="prelaunch-label">⚠ Before You Launch Anything</div>
+        <div class="prelaunch-item">Remove the old wizard "Campaign #1" and its auto-keywords — start from a clean slate.</div>
+        <div class="prelaunch-item">Install the Google tag on baptisthealthcare.in — required for form conversions AND for remarketing later.</div>
+        <div class="prelaunch-item">Set up TWO conversion actions: phone call (call reporting is already ON; count 60s+ calls) and Enquiry form submission.</div>
+        <div class="prelaunch-item">Keep every campaign locked to Tamil Nadu only — set this at campaign level, not account level.</div>
+        <div class="prelaunch-item">Option A rule: advertise Tulia as a brand / personal-care line. No medical or "treats / heals" claims — that keeps you out of the healthcare restriction.</div>
+        <div class="prelaunch-item">Use a Call asset on a normal Search campaign — never the old Call-Only type (being deprecated by Feb 2027).</div>
+        <div class="prelaunch-item">Remember the endgame: this is practice. Eventually delete all Baptist campaigns and switch the account fully to Digitek before any verification.</div>
+      </div>
+
+      <div class="campaigns-grid">
+
+        <div class="campaign-card" onclick="toggleCard(this)">
+          <div class="card-accent type-brand-accent"></div>
+          <div class="card-header">
+            <div class="card-left">
+              <div class="card-type-badge type-brand">Brand Capture</div>
+              <div class="card-name">Tulia / Baptist Brand Search</div>
+            </div>
+            <div class="card-budget-badge">₹30/day</div>
+          </div>
+          <div class="card-why">Catches the few people already searching your name. Cheapest clicks, highest Quality Score, and your first clean dataset. Low volume by design.</div>
+          <div class="expand-hint">Click to expand <span class="expand-arrow">▼</span></div>
+          <div class="card-details">
+            <div class="detail-row"><div class="detail-key">Why First</div><div class="detail-val">Brand terms are the cheapest, highest-QS clicks you'll ever buy. They protect your name and teach you the interface with almost no risk.</div></div>
+            <div class="detail-row"><div class="detail-key">Keywords</div><div class="detail-val"><span class="keyword-chip">[tulia]</span><span class="keyword-chip">[tulia cosmetics]</span><span class="keyword-chip">[baptist healthcare]</span><span class="keyword-chip">"tulia products"</span></div></div>
+            <div class="detail-row"><div class="detail-key">Match Type</div><div class="detail-val">Exact + Phrase only. Keep it tight — brand terms shouldn't trigger on unrelated searches.</div></div>
+            <div class="detail-row"><div class="detail-key">Targeting</div><div class="detail-val">Tamil Nadu only. All ages, all genders.</div></div>
+            <div class="detail-row"><div class="detail-key">Landing</div><div class="detail-val">Homepage (baptisthealthcare.in) — brand searchers want the full story.</div></div>
+            <div class="detail-row"><div class="detail-key">Bidding</div><div class="detail-val">Manual CPC. Expect very low spend — that's normal.</div></div>
+          </div>
+        </div>
+
+        <div class="campaign-card" onclick="toggleCard(this)">
+          <div class="card-accent type-search-accent"></div>
+          <div class="card-header">
+            <div class="card-left">
+              <div class="card-type-badge type-search">Search RSA · Main</div>
+              <div class="card-name">Distributor / Channel Partner</div>
+            </div>
+            <div class="card-budget-badge">₹120/day</div>
+          </div>
+          <div class="card-why">Your real buyers. Businesses actively searching to stock or distribute a personal-care brand. Low volume, but each enquiry is worth far more than a single shopper.</div>
+          <div class="expand-hint">Click to expand <span class="expand-arrow">▼</span></div>
+          <div class="card-details">
+            <div class="detail-row"><div class="detail-key">Why Search</div><div class="detail-val">Distributors hunt for suppliers with clear purchase intent. This is high-value B2B demand — exactly your business model.</div></div>
+            <div class="detail-row"><div class="detail-key">Ad Groups</div><div class="detail-val">2 groups: Distributorship / Wholesale Supply</div></div>
+            <div class="detail-row"><div class="detail-key">Keywords</div><div class="detail-val"><span class="keyword-chip">skincare distributorship tamil nadu</span><span class="keyword-chip">cosmetic products distributor</span><span class="keyword-chip">personal care wholesale supplier</span><span class="keyword-chip">skincare brand for distributors</span><span class="keyword-chip">beauty products distributorship chennai</span></div></div>
+            <div class="detail-row"><div class="detail-key">Targeting</div><div class="detail-val">Tamil Nadu. Ad schedule 9am–8pm (business hours).</div></div>
+            <div class="detail-row"><div class="detail-key">Landing</div><div class="detail-val">Enquiry page — lead intent, not browsing.</div></div>
+            <div class="detail-row"><div class="detail-key">Conversions</div><div class="detail-val">Both count: Call asset on the ad + Enquiry form submit.</div></div>
+            <div class="detail-row"><div class="detail-key">Copy Angle</div><div class="detail-val">Speak to the business: margins, ready stock, brand support, MOQ. Not consumer benefits.</div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="strategy-callout">
+        <div class="callout-label">// Week 1 Strategy Logic</div>
+        <div class="callout-text">Both campaigns are Search on Manual CPC — don't let Google auto-spend yet. Your job this week: gather click + search-term data, fix any disapproved ads same day, and start a negative-keyword list (block "jobs", "salary", "franchise fee", and consumer-only terms). Confirm both conversions are firing before you trust any number. Don't touch budgets for two weeks.</div>
+      </div>
+    </div>
+
+    <!-- WEEK 2-3 -->
+    <div class="phase-panel" id="w2">
+      <div class="phase-header">
+        <div>
+          <div class="phase-title">Week 2–3 — Add Salon &amp; Parlour</div>
+          <div class="phase-desc">Once Distributor is gathering data, layer in salons and parlours. Different buyer, different language, its own ad group — so you can compare cost-per-enquiry cleanly.</div>
+        </div>
+        <div class="phase-budget-total">
+          <div class="budget-label">New Budget</div>
+          <div class="budget-value">₹80/day</div>
+        </div>
+      </div>
+
+      <div class="campaigns-grid">
+        <div class="campaign-card" onclick="toggleCard(this)">
+          <div class="card-accent type-search-accent"></div>
+          <div class="card-header">
+            <div class="card-left">
+              <div class="card-type-badge type-search">Search RSA</div>
+              <div class="card-name">Salon &amp; Parlour Supply</div>
+            </div>
+            <div class="card-budget-badge">₹80/day</div>
+          </div>
+          <div class="card-why">Salons and parlours buy professional products in bulk and reorder often. A separate, recurring-revenue buyer from distributors — keep it in its own campaign.</div>
+          <div class="expand-hint">Click to expand <span class="expand-arrow">▼</span></div>
+          <div class="card-details">
+            <div class="detail-row"><div class="detail-key">Why Separate</div><div class="detail-val">Salon buyers search differently from distributors. Splitting them lets you compare which channel delivers cheaper enquiries.</div></div>
+            <div class="detail-row"><div class="detail-key">Keywords</div><div class="detail-val"><span class="keyword-chip">salon products wholesale</span><span class="keyword-chip">professional salon shampoo supplier</span><span class="keyword-chip">parlour products bulk</span><span class="keyword-chip">beauty parlour products supplier tamil nadu</span></div></div>
+            <div class="detail-row"><div class="detail-key">Ad Schedule</div><div class="detail-val">Business hours. Salons browse between appointments — daytime works.</div></div>
+            <div class="detail-row"><div class="detail-key">Landing</div><div class="detail-val">Enquiry page.</div></div>
+            <div class="detail-row"><div class="detail-key">Copy</div><div class="detail-val">Bulk pricing, salon-grade quality, reliable repeat supply.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="strategy-callout">
+        <div class="callout-label">// Week 2–3 Strategy Logic</div>
+        <div class="callout-text">Run your first Search Term Report this week across all campaigns. Add 10–20 negative keywords from irrelevant queries. Pause any keyword with Quality Score below 4. Check which campaign is losing impression share to budget — that's where extra money goes first. Keep Salon and Distributor separate so the comparison stays honest.</div>
+      </div>
+    </div>
+
+    <!-- MONTH 2 -->
+    <div class="phase-panel" id="m2">
+      <div class="phase-header">
+        <div>
+          <div class="phase-title">Month 2 — Display Awareness</div>
+          <div class="phase-desc">Search is proven on the trade side. Now serve your brand-awareness goal properly — Display puts the Tulia name in front of Tamil Nadu visually, and remarketing brings back people who didn't enquire.</div>
+        </div>
+        <div class="phase-budget-total">
+          <div class="budget-label">New Budget</div>
+          <div class="budget-value">₹90/day</div>
+        </div>
+      </div>
+
+      <div class="campaigns-grid">
+
+        <div class="campaign-card" onclick="toggleCard(this)">
+          <div class="card-accent type-display-accent"></div>
+          <div class="card-header">
+            <div class="card-left">
+              <div class="card-type-badge type-display">Display</div>
+              <div class="card-name">Tulia Brand Awareness</div>
+            </div>
+            <div class="card-budget-badge">₹50/day</div>
+          </div>
+          <div class="card-why">This is the right home for your awareness goal. Search can't build a brand — it only catches existing demand. Display shows the Tulia name and look to people across Tamil Nadu before they ever search.</div>
+          <div class="expand-hint">Click to expand <span class="expand-arrow">▼</span></div>
+          <div class="card-details">
+            <div class="detail-row"><div class="detail-key">Why Display</div><div class="detail-val">Awareness = being seen, not waiting to be searched. Visual banners run across websites, apps and YouTube placements.</div></div>
+            <div class="detail-row"><div class="detail-key">Targeting</div><div class="detail-val">Tamil Nadu. Interests: beauty &amp; personal care, small business owners, retail.</div></div>
+            <div class="detail-row"><div class="detail-key">Creative</div><div class="detail-val">Clean banners — Tulia logo + product shot + one line. Upload multiple sizes.</div></div>
+            <div class="detail-row"><div class="detail-key">Landing</div><div class="detail-val">Homepage.</div></div>
+            <div class="detail-row"><div class="detail-key">Measure By</div><div class="detail-val">Reach, impressions, view-through — NOT cost-per-lead. Judging awareness on CPL is the classic mistake.</div></div>
+          </div>
+        </div>
+
+        <div class="campaign-card" onclick="toggleCard(this)">
+          <div class="card-accent type-remarket-accent"></div>
+          <div class="card-header">
+            <div class="card-left">
+              <div class="card-type-badge type-remarket">Remarketing</div>
+              <div class="card-name">Display Remarketing</div>
+            </div>
+            <div class="card-budget-badge">₹40/day</div>
+          </div>
+          <div class="card-why">Re-engages businesses that visited the site but didn't enquire. The warmest, cheapest audience you have — they already know Tulia.</div>
+          <div class="expand-hint">Click to expand <span class="expand-arrow">▼</span></div>
+          <div class="card-details">
+            <div class="detail-row"><div class="detail-key">Prerequisite</div><div class="detail-val">Google tag installed + 100+ visitors in your audience. Check Audience Manager before launching.</div></div>
+            <div class="detail-row"><div class="detail-key">Targeting</div><div class="detail-val">Site visitors, last 30 days. Exclude people who already enquired.</div></div>
+            <div class="detail-row"><div class="detail-key">Creative</div><div class="detail-val">"Still want to stock Tulia? Enquire today" + clear button.</div></div>
+            <div class="detail-row"><div class="detail-key">Landing</div><div class="detail-val">Enquiry page.</div></div>
+            <div class="detail-row"><div class="detail-key">Goal</div><div class="detail-val">Re-engagement and recall — a strong secondary lead source, not your primary one.</div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="strategy-callout">
+        <div class="callout-label">// Month 2 Strategy Logic</div>
+        <div class="callout-text">Install the Google tag on baptisthealthcare.in now if you haven't — it powers both remarketing and form conversions. You're now running two goals at once: trade leads (judged on cost-per-enquiry) and awareness (judged on reach). Don't let the Display CPL scare you — it's a different job. On a ₹5k pool, keep Display modest; it's a taste of awareness, not a full campaign.</div>
+      </div>
+    </div>
+
+    <!-- MONTH 3 -->
+    <div class="phase-panel" id="m3">
+      <div class="phase-header">
+        <div>
+          <div class="phase-title">Month 3 — Optimize &amp; Refine</div>
+          <div class="phase-desc">No new campaigns. This month is pure tuning — apply your optimization checklist: keywords, Quality Scores, negatives, bids, ad copy. Make what's running work harder.</div>
+        </div>
+        <div class="phase-budget-total">
+          <div class="budget-label">New Budget</div>
+          <div class="budget-value">₹0 added</div>
+        </div>
+      </div>
+
+      <div class="campaigns-grid">
+        <div class="campaign-card" onclick="toggleCard(this)">
+          <div class="card-accent type-optimize-accent"></div>
+          <div class="card-header">
+            <div class="card-left">
+              <div class="card-type-badge type-optimize">Optimize</div>
+              <div class="card-name">Refine the Running Account</div>
+            </div>
+            <div class="card-budget-badge">Tune only</div>
+          </div>
+          <div class="card-why">Optimization = remove what's not working + scale what is. Work smallest-block-up: keywords → ads → assets → landing → campaign.</div>
+          <div class="expand-hint">Click to expand <span class="expand-arrow">▼</span></div>
+          <div class="card-details">
+            <div class="detail-row"><div class="detail-key">Bids</div><div class="detail-val">Push winning keywords to the top-of-page minimum (use Keyword Planner for real ranges). Fix low Search Top Impression Share.</div></div>
+            <div class="detail-row"><div class="detail-key">Negatives</div><div class="detail-val">Keep building from the Search Term Report — block themes, not just single terms.</div></div>
+            <div class="detail-row"><div class="detail-key">Ad Copy</div><div class="detail-val">Split-test headlines. Feature-focused for trade buyers (MOQ, margins, supply) — they want specifics, not hype.</div></div>
+            <div class="detail-row"><div class="detail-key">Smart Bidding</div><div class="detail-val">Needs 30+ conversions/month — unlikely on this budget. Stay on Manual CPC. That's better for learning anyway.</div></div>
+            <div class="detail-row"><div class="detail-key">Structure</div><div class="detail-val">If a top ad group is budget-limited, move it into its own campaign with dedicated budget.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="strategy-callout">
+        <div class="callout-label">// Month 3 Strategy Logic</div>
+        <div class="callout-text">Refinement, not expansion. Pause anything with a cost-per-enquiry far above the rest. Track every change with dates in a notepad or sheet so you can see cause and effect. Reassess your benchmarks now using real numbers, not the launch estimates. By the end of this month you'll know which trade channel — distributors or salons — is genuinely cheaper.</div>
+      </div>
+    </div>
+
+    <!-- MONTH 4+ -->
+    <div class="phase-panel" id="m4">
+      <div class="phase-header">
+        <div>
+          <div class="phase-title">Month 4+ — Scale &amp; Handover</div>
+          <div class="phase-desc">The account is proven. Scale the trade campaigns that deliver enquiries, optionally test YouTube for awareness — and prepare for the planned switch from Baptist practice to live Digitek ads.</div>
+        </div>
+        <div class="phase-budget-total">
+          <div class="budget-label">Direction</div>
+          <div class="budget-value">Scale + Exit</div>
+        </div>
+      </div>
+
+      <div class="campaigns-grid">
+
+        <div class="campaign-card" onclick="toggleCard(this)">
+          <div class="card-accent type-search-accent"></div>
+          <div class="card-header">
+            <div class="card-left">
+              <div class="card-type-badge type-search">Search · Scale</div>
+              <div class="card-name">Scale the Winners</div>
+            </div>
+            <div class="card-budget-badge">+20% / 4 days</div>
+          </div>
+          <div class="card-why">Find the campaign with the lowest cost-per-enquiry and feed it. Scale gradually so performance doesn't break.</div>
+          <div class="expand-hint">Click to expand <span class="expand-arrow">▼</span></div>
+          <div class="card-details">
+            <div class="detail-row"><div class="detail-key">Rule</div><div class="detail-val">Increase budget ~20% every 4 days, only on campaigns performing well. Watch "search lost to budget".</div></div>
+            <div class="detail-row"><div class="detail-key">Expand</div><div class="detail-val">Add high-performing search terms as new keywords. Consider new TN regions/cities within the state.</div></div>
+            <div class="detail-row"><div class="detail-key">Caution</div><div class="detail-val">₹5k is a practice pool — real scaling needs you to add funds deliberately, not all at once.</div></div>
+          </div>
+        </div>
+
+        <div class="campaign-card" onclick="toggleCard(this)">
+          <div class="card-accent type-youtube-accent"></div>
+          <div class="card-header">
+            <div class="card-left">
+              <div class="card-type-badge type-youtube">YouTube</div>
+              <div class="card-name">Brand Awareness Video</div>
+            </div>
+            <div class="card-budget-badge">Optional</div>
+          </div>
+          <div class="card-why">If you have any Tulia product video, run skippable in-stream ads for awareness. Pure brand-building — not lead gen.</div>
+          <div class="expand-hint">Click to expand <span class="expand-arrow">▼</span></div>
+          <div class="card-details">
+            <div class="detail-row"><div class="detail-key">Format</div><div class="detail-val">Skippable In-Stream. You pay when someone watches 30s+ or clicks.</div></div>
+            <div class="detail-row"><div class="detail-key">Targeting</div><div class="detail-val">Tamil Nadu. Interests: beauty, personal care. Layer your remarketing list.</div></div>
+            <div class="detail-row"><div class="detail-key">Measure By</div><div class="detail-val">View rate + brand search lift — not CPL.</div></div>
+            <div class="detail-row"><div class="detail-key">Content</div><div class="detail-val">Repurpose existing reels/demos. Authentic beats expensive.</div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="strategy-callout">
+        <div class="callout-label">// Month 4+ Strategy Logic &amp; Exit</div>
+        <div class="callout-text">This is also your handover point. Once you've learned the full loop — launch, optimize, scale — it's time to execute the plan we set: pause and remove all Baptist campaigns, repoint the account entirely to Digitek, and only then complete advertiser verification as Digitek. Doing it in that order means no public identity mismatch is ever recorded. The Baptist phase did its job: it taught you Google Ads on a live account, safely.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function showPhase(id, btn) {
+    document.querySelectorAll('.phase-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.phase-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+  function toggleCard(card) {
+    card.classList.toggle('expanded');
+  }
+</script>
+
+</body>
+</html>
